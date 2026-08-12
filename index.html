@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashal Manaiem Javaid — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340..560;1,9..144,340..520&family=Newsreader:ital,opsz,wght@0,6..72,320..560;1,6..72,320..480&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f0e6;
+    --paper-2:#ece6d8;
+    --paper-3:#e3dccb;
+    --ink:#24201a;
+    --ink-soft:#5c564a;
+    --ink-faint:#8b8474;
+    --mark:#2e5a7c;         /* blue-pencil */
+    --mark-deep:#22465f;
+    --mark-wash:rgba(46,90,124,.10);
+    --rule:#d6cfbd;
+    --display:"Fraunces",Georgia,serif;
+    --read:"Newsreader",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--read);
+    font-size:18px;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* faint paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(90,80,60,.05) 1px,transparent 1px);
+    background-size:3px 3px;
+  }
+
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--mark-wash);color:var(--ink)}
+
+  /* ---------- layout ---------- */
+  .sheet{width:min(100% - 2.5rem,960px);margin-inline:auto;position:relative;z-index:1}
+  .row{
+    display:grid;
+    grid-template-columns:150px minmax(0,1fr);
+    column-gap:clamp(1.4rem,4vw,3rem);
+    align-items:start;
+  }
+  .aside{
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    text-align:right;
+    line-height:1.7;
+    padding-top:.5rem;
+  }
+  .aside b{color:var(--mark);font-weight:500;display:block}
+  .aside .pil{color:var(--mark);font-family:var(--read);font-size:1.05rem}
+
+  /* ---------- top bar ---------- */
+  .bar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .bar__in{
+    width:min(100% - 2.5rem,960px);margin-inline:auto;
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:.7rem 0;
+  }
+  .bar__name{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .bar__name span{color:var(--mark)}
+  .bar__cta{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink-soft);
+    border-bottom:1px solid var(--mark);padding-bottom:2px;transition:color .2s}
+  .bar__cta:hover{color:var(--mark)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,6vw,4rem)}
+  .kicker{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--mark);margin:0 0 1.4rem;display:flex;align-items:center;gap:.6rem;
+  }
+  .kicker .pil{font-family:var(--read);font-size:1.1rem;line-height:1}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:420;
+    font-optical-sizing:auto;
+    font-size:clamp(2.9rem,8.4vw,5.6rem);
+    line-height:.98;
+    letter-spacing:-.018em;
+    margin:0 0 1.3rem;
+    color:var(--ink);
+  }
+  .hero h1 .sur{display:block;font-style:italic;font-weight:380;color:var(--mark-deep)}
+  .role{
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;color:var(--ink-soft);
+    margin:0 0 1.9rem;
+  }
+  .role span{color:var(--ink-faint);margin:0 .55rem}
+  .thesis{
+    font-family:var(--read);font-style:italic;
+    font-size:clamp(1.25rem,2.7vw,1.72rem);
+    line-height:1.42;color:var(--ink);
+    max-width:34ch;margin:0 0 2.2rem;font-weight:380;
+  }
+  .thesis .u{
+    position:relative;font-style:normal;color:var(--mark-deep);white-space:nowrap;
+  }
+  .thesis .u::after{
+    content:"";position:absolute;left:-1px;right:-1px;bottom:.02em;height:2px;
+    background:var(--mark);transform:scaleX(0);transform-origin:left;
+    transition:transform 1s cubic-bezier(.2,.7,.2,1) .5s;
+  }
+  .loaded .thesis .u::after{transform:scaleX(1)}
+  .links{display:flex;flex-wrap:wrap;gap:.5rem .4rem;font-family:var(--mono);font-size:.78rem}
+  .links a{
+    letter-spacing:.04em;color:var(--ink);border:1px solid var(--rule);
+    padding:.5rem .9rem;border-radius:2px;transition:.2s;background:var(--paper-2)
+  }
+  .links a:hover{border-color:var(--mark);color:var(--mark);background:var(--mark-wash)}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+  .divider{width:min(100% - 2.5rem,960px);margin:0 auto;position:relative;z-index:1;text-align:center;color:var(--mark)}
+  .divider::before,.divider::after{content:"";display:inline-block;width:min(30%,190px);height:1px;background:var(--rule);vertical-align:middle;margin:0 1rem}
+  .divider .pil{font-family:var(--read);font-size:1.15rem;vertical-align:middle;opacity:.8}
+
+  .h-eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mark);margin:0 0 .5rem}
+  .h2{font-family:var(--display);font-weight:420;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.05;letter-spacing:-.01em;margin:0 0 1.4rem;color:var(--ink)}
+  .lead{font-family:var(--read);font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.62;color:var(--ink);max-width:60ch}
+  .lead .mk{color:var(--mark-deep);text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:3px;text-decoration-thickness:1.5px}
+  p{margin:0 0 1rem}
+
+  /* ---------- experience ---------- */
+  .job{border-top:1px solid var(--rule);padding-top:1.4rem;margin-bottom:2.2rem}
+  .job:last-child{margin-bottom:0}
+  .job__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;margin-bottom:.2rem}
+  .job__title{font-family:var(--display);font-weight:460;font-size:1.28rem;color:var(--ink);margin:0}
+  .job__org{color:var(--mark-deep)}
+  .job__meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:var(--ink-faint);white-space:nowrap}
+  .job__mode{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mark);margin:.15rem 0 1rem}
+  ul.marks{list-style:none;margin:0;padding:0}
+  ul.marks li{position:relative;padding-left:1.5rem;margin-bottom:.65rem;color:var(--ink);line-height:1.55}
+  ul.marks li::before{content:"¶";position:absolute;left:0;top:.02em;color:var(--mark);font-family:var(--read);font-size:.95rem;opacity:.65}
+  ul.marks li:last-child{margin-bottom:0}
+  ul.marks b{font-weight:560;color:var(--ink)}
+
+  /* ---------- practice cards ---------- */
+  .practice{display:grid;grid-template-columns:1fr;gap:1rem}
+  .pcard{background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;padding:1.4rem 1.5rem;transition:.25s}
+  .pcard:hover{border-color:var(--mark);background:color-mix(in srgb,var(--paper-2) 92%,var(--mark-wash))}
+  .pcard__n{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--mark)}
+  .pcard h3{font-family:var(--display);font-weight:460;font-size:1.35rem;margin:.25rem 0 .55rem;color:var(--ink)}
+  .pcard p{font-size:.98rem;color:var(--ink-soft);line-height:1.55;margin:0 0 .9rem}
+  .pcard ul{list-style:none;margin:0;padding:0}
+  .pcard li{font-size:.9rem;color:var(--ink);padding-left:1.1rem;position:relative;margin-bottom:.4rem;line-height:1.45}
+  .pcard li::before{content:"—";position:absolute;left:0;color:var(--mark);opacity:.7}
+
+  /* ---------- skills ---------- */
+  .skillgrid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+  .skill h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mark);margin:0 0 .55rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .tag{font-family:var(--read);font-size:.92rem;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;padding:.28rem .7rem}
+
+  /* ---------- education + list blocks ---------- */
+  .edu{border-top:1px solid var(--rule);padding-top:1.3rem}
+  .edu h3{font-family:var(--display);font-weight:460;font-size:1.32rem;margin:0 0 .1rem}
+  .edu .job__meta{display:block;margin-bottom:.9rem}
+  .course{font-family:var(--read);font-size:.98rem;color:var(--ink-soft)}
+  .course b{color:var(--ink);font-weight:520}
+
+  .stack{display:grid;grid-template-columns:1fr;gap:1.5rem}
+  .block h4{font-family:var(--display);font-weight:460;font-size:1.15rem;margin:0 0 .7rem;color:var(--ink)}
+  .mini{list-style:none;margin:0;padding:0}
+  .mini li{position:relative;padding-left:1.4rem;margin-bottom:.7rem;font-size:.96rem;color:var(--ink-soft);line-height:1.5}
+  .mini li::before{content:"¶";position:absolute;left:0;top:.05em;color:var(--mark);opacity:.6;font-size:.9rem}
+  .mini li b{color:var(--ink);font-weight:540}
+  .mini .yr{font-family:var(--mono);font-size:.68rem;color:var(--ink-faint);letter-spacing:.04em}
+
+  /* ---------- interests / closing ---------- */
+  .closing{padding:clamp(3rem,7vw,5rem) 0}
+  .closing .quote{font-family:var(--display);font-weight:400;font-style:italic;
+    font-size:clamp(1.4rem,3.4vw,2.15rem);line-height:1.32;color:var(--ink);max-width:24ch}
+  .closing .quote .mk{color:var(--mark-deep)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--mark-deep);color:#f2ede2;padding:clamp(3rem,7vw,5rem) 0;position:relative;z-index:1}
+  .contact::before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px;pointer-events:none}
+  .contact .sheet{position:relative}
+  .contact .h-eyebrow{color:#9fc0d6}
+  .contact h2{font-family:var(--display);font-weight:420;font-style:italic;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.06;margin:0 0 1.6rem;color:#fbf8f0}
+  .clist{display:grid;grid-template-columns:1fr;gap:.2rem;max-width:520px}
+  .clist a,.clist span{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+    font-family:var(--mono);font-size:.86rem;letter-spacing:.02em;
+    padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.16);color:#eae3d6;transition:.2s}
+  .clist a .lbl,.clist span .lbl{color:#9fc0d6;text-transform:uppercase;font-size:.66rem;letter-spacing:.12em}
+  .clist a:hover{color:#fff;padding-left:.4rem}
+  .foot{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:#8baabf;margin-top:2rem}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(min-width:720px){
+    .practice{grid-template-columns:1fr 1fr}
+    .skillgrid{grid-template-columns:1fr 1fr}
+    .stack{grid-template-columns:1fr 1fr;gap:2.4rem}
+    .clist{grid-template-columns:1fr}
+  }
+  @media(min-width:900px){
+    .practice{grid-template-columns:repeat(3,1fr)}
+    .skillgrid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:640px){
+    body{font-size:17px}
+    .row{grid-template-columns:1fr;row-gap:.7rem}
+    .aside{text-align:left;padding-top:0}
+    .aside b{display:inline}
+    .aside .pil{margin-right:.35rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    .thesis .u::after{transition:none;transform:scaleX(1)}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar__in">
+    <a href="#top" class="bar__name">Yashal M. Javaid <span>¶</span></a>
+    <a href="#contact" class="bar__cta">Get in touch →</a>
+  </div>
+</div>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="sheet">
+    <div class="row">
+      <div class="aside"><span class="pil">¶</span> Portfolio<b>2026</b></div>
+      <div>
+        <p class="kicker"><span class="pil">¶</span> Psychology · Writing · Content</p>
+        <h1>Yashal Manaiem<span class="sur">Javaid</span></h1>
+        <p class="role">Undergraduate Psychology, COMSATS <span>·</span> Writer &amp; Researcher <span>·</span> Islamabad, PK</p>
+        <p class="thesis">Research rigor, a writer's ear, and a psychology-informed read on people — brought to the work of <span class="u">making ideas read well</span>.</p>
+        <div class="links">
+          <a href="mailto:yashalmanaiem17@gmail.com">Email</a>
+          <a href="https://linkedin.com/in/yashal" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/yashalmanaiem17-blip" target="_blank" rel="noopener">GitHub</a>
+          <a href="#work">See the work ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"><span class="pil">¶</span></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 01<b>About</b></div>
+      <div>
+        <p class="h-eyebrow">The statement</p>
+        <h2 class="h2">Between the data and the reader</h2>
+        <p class="lead">An undergraduate psychology student with hands-on experience across <span class="mk">research, writing, and content production</span>. Currently a Psychology Intern at SafeX Solutions, designing surveys, analyzing data, and producing explainer videos — and a remote intern at the Press Network of Pakistan, working on opinion writing, proofreading, graphic design, and photojournalism.</p>
+        <p class="lead" style="margin-top:1rem">Looking to bring this combination of research rigor, visual and content tools, and a psychology-informed understanding of people to a creative or communications-focused internship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="pil">¶</span></div>
+
+<!-- EXPERIENCE -->
+<section id="work">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 02<b>Experience</b></div>
+      <div>
+        <p class="h-eyebrow">On the record</p>
+        <h2 class="h2">Where the work has happened</h2>
+
+        <div class="job">
+          <div class="job__top">
+            <h3 class="job__title">Psychology Intern <span class="job__org">— SafeX Solutions</span></h3>
+            <span class="job__meta">Jul 2026 — Present</span>
+          </div>
+          <p class="job__mode">Remote</p>
+          <ul class="marks">
+            <li>Designed and deployed <b>Google Form surveys</b>, including a 33-statement Likert-scale Group Leader Effectiveness Feedback Survey and a Student Motivation &amp; Engagement Survey, as part of Group 43's research project.</li>
+            <li>Built a full <b>Excel analysis workbook</b> — descriptive statistics, agreement percentages, demographic breakdowns, and charts — from raw survey exports for a student mental-health-awareness pilot study.</li>
+            <li>Wrote and edited <b>scripts</b> for a talking-head video and a screen-recording walkthrough, focused on brevity and natural spoken delivery.</li>
+            <li>Produced and combined audio/video content using Canva, CapCut, and DaVinci Resolve.</li>
+            <li>Authored a written research report and published the full module — survey, dataset, analysis, report, video — to a <b>public GitHub repository</b>.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job__top">
+            <h3 class="job__title">Content &amp; Communications Intern <span class="job__org">— Press Network of Pakistan</span></h3>
+            <span class="job__meta">Jul 2026 — Present</span>
+          </div>
+          <p class="job__mode">Remote · PNP</p>
+          <ul class="marks">
+            <li>Working across <b>opinion writing, proofreading, graphic design, and photojournalism</b>.</li>
+            <li>Completed a professional correspondence assignment analyzing communication objectives and drafting a practical writing sample.</li>
+            <li>Researching and applying <b>fact-checking methodology</b> using AFP, AP, and Reuters fact-check standards.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="pil">¶</span></div>
+
+<!-- PRACTICE -->
+<section id="practice">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 03<b>Practice</b></div>
+      <div>
+        <p class="h-eyebrow">What I make</p>
+        <h2 class="h2">Three ways of working</h2>
+        <div class="practice">
+          <div class="pcard">
+            <span class="pcard__n">i.</span>
+            <h3>Writing &amp; Editing</h3>
+            <p>Expository, opinion, and reflective essays; proofreading; scripts written to be spoken.</p>
+            <ul>
+              <li>Video &amp; walkthrough scripts</li>
+              <li>Professional correspondence sample</li>
+              <li>AFP / AP / Reuters fact-checking</li>
+            </ul>
+          </div>
+          <div class="pcard">
+            <span class="pcard__n">ii.</span>
+            <h3>Research &amp; Analysis</h3>
+            <p>Survey design in Google Forms and end-to-end analysis in Excel, from raw exports to findings.</p>
+            <ul>
+              <li>33-statement Likert survey</li>
+              <li>Full stats &amp; charts workbook</li>
+              <li>Published research module (GitHub)</li>
+            </ul>
+          </div>
+          <div class="pcard">
+            <span class="pcard__n">iii.</span>
+            <h3>Design &amp; Video</h3>
+            <p>Graphics and edited video built in Canva, CapCut, and DaVinci Resolve.</p>
+            <ul>
+              <li>Talking-head &amp; screen recordings</li>
+              <li>Combined audio / video content</li>
+              <li>Editorial graphic design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="pil">¶</span></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 04<b>Toolkit</b></div>
+      <div>
+        <p class="h-eyebrow">The margin notes</p>
+        <h2 class="h2">Skills &amp; tools</h2>
+        <div class="skillgrid">
+          <div class="skill"><h4>Writing</h4><div class="tags">
+            <span class="tag">Expository</span><span class="tag">Opinion</span><span class="tag">Research-based</span><span class="tag">Proofreading</span><span class="tag">Reflective essays</span>
+          </div></div>
+          <div class="skill"><h4>Design &amp; Video</h4><div class="tags">
+            <span class="tag">Canva</span><span class="tag">CapCut</span><span class="tag">DaVinci Resolve</span>
+          </div></div>
+          <div class="skill"><h4>Research</h4><div class="tags">
+            <span class="tag">Survey design</span><span class="tag">Excel analysis</span><span class="tag">Fact-checking</span><span class="tag">Source evaluation</span><span class="tag">Qualitative reading</span>
+          </div></div>
+          <div class="skill"><h4>Languages</h4><div class="tags">
+            <span class="tag">English — fluent</span><span class="tag">Urdu — native</span>
+          </div></div>
+          <div class="skill"><h4>Software</h4><div class="tags">
+            <span class="tag">Word</span><span class="tag">PowerPoint</span><span class="tag">Excel</span><span class="tag">Canva</span>
+          </div></div>
+          <div class="skill"><h4>Interpersonal</h4><div class="tags">
+            <span class="tag">Active listening</span><span class="tag">Collaboration</span><span class="tag">Written comms</span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="pil">¶</span></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 05<b>Education</b></div>
+      <div>
+        <p class="h-eyebrow">Foundations</p>
+        <h2 class="h2">Studying the mind, on the page</h2>
+        <div class="edu">
+          <h3>B.Sc. Psychology — COMSATS University Islamabad</h3>
+          <span class="job__meta">Islamabad, Pakistan · Sep 2025 — Present · 3rd semester of a four-year programme</span>
+          <p class="course"><b>Relevant coursework:</b> Foundations of Psychology · History &amp; Perspectives of Psychology · Expository Writing · Anthropology · Civics &amp; Community Engagement · Islamic Studies</p>
+        </div>
+
+        <div class="stack" style="margin-top:2rem">
+          <div class="block">
+            <h4>Academic highlights</h4>
+            <ul class="mini">
+              <li><b>Expository Writing</b> — analytical and argumentative writing; researching, structuring, and revising long-form work.</li>
+              <li><b>Foundations of Psychology</b> — human cognition, behaviour, and the principles underlying psychological research.</li>
+              <li><b>Anthropology</b> — cultural systems and social structures, with implications for storytelling and media.</li>
+              <li><b>Civics &amp; Community Engagement</b> — civic responsibility, public discourse, and the role of institutions.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Co-curricular</h4>
+            <ul class="mini">
+              <li><b>Active Member — COMSATS Literary Society (CLS), Reading Club</b> <span class="yr">2025 — Present</span></li>
+              <li>Regular sessions on classic and contemporary literature.</li>
+              <li>Critical discussion of theme, narrative, and authorial voice.</li>
+              <li>Contributing to the society's reading agenda and member-led discussions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="pil">¶</span></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="awards">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 06<b>Recognition</b></div>
+      <div>
+        <p class="h-eyebrow">For the record</p>
+        <h2 class="h2">Achievements &amp; recognition</h2>
+        <ul class="mini">
+          <li><b>1st Position in School</b> — National English Contest, Global System for Educational Assessment (GSEA), Islamabad Model College for Girls <span class="yr">2017</span></li>
+          <li><b>Special Recognition (Benjamin Level)</b> — 15th International Kangaroo Linguistic Contest (IKLC), for participation and performance <span class="yr">2018</span></li>
+          <li><b>Participant</b> — CEATS English Competition, Centre for Educational Assessment and Testing Services <span class="yr">2017</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="sheet">
+    <div class="row reveal">
+      <div class="aside"><span class="pil">¶</span> 07<b>Interests</b></div>
+      <div>
+        <p class="h-eyebrow">Off the clock</p>
+        <p class="quote">Reading literary fiction and non-fiction, writing personal essays, and watching how <span class="mk">language shapes public understanding</span> of social and psychological issues.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sheet">
+    <div class="row">
+      <div class="aside" style="color:#9fc0d6"><span class="pil" style="color:#9fc0d6">¶</span> 08<b style="color:#cfe1ee">Contact</b></div>
+      <div>
+        <p class="h-eyebrow">Let's talk</p>
+        <h2>Open to creative &amp; communications internships.</h2>
+        <div class="clist">
+          <a href="mailto:yashalmanaiem17@gmail.com"><span class="lbl">Email</span> <span>yashalmanaiem17@gmail.com</span></a>
+          <a href="tel:+923709691944"><span class="lbl">Phone</span> <span>+92 370 9691944</span></a>
+          <a href="https://linkedin.com/in/yashal" target="_blank" rel="noopener"><span class="lbl">LinkedIn</span> <span>linkedin.com/in/yashal ↗</span></a>
+          <a href="https://github.com/yashalmanaiem17-blip" target="_blank" rel="noopener"><span class="lbl">GitHub</span> <span>github.com/yashalmanaiem17-blip ↗</span></a>
+          <span><span class="lbl">Based in</span> <span>Islamabad, Pakistan</span></span>
+        </div>
+        <p class="foot">Yashal Manaiem Javaid — Portfolio ¶ 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded',function(){
+    requestAnimationFrame(function(){document.body.classList.add('loaded');});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  });
+</script>
+</body>
+</html>
